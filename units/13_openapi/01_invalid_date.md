@@ -16,7 +16,7 @@ do not need to know Go: you will change one or two words in it. Go there and
 do what the app does, borrow a drill:
 
 ```
-$ go run . ask POST /loans '{"tool":1,"member":"Ida"}'
+$ go run . ask POST loans '{"tool":1,"member":"Ida"}'
 201 {"id":1,"tool":1,"back_on":"2027-06-14"}
 ```
 

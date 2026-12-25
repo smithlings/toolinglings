@@ -44,16 +44,19 @@ func answer(w http.ResponseWriter, status int, body any) {
 }
 
 const usage = `go run . describe                 the OpenAPI file for the server as it is now
-go run . ask GET /tools           ask the server, without a network
-go run . ask POST /loans '{...}'`
+go run . ask GET tools            ask the server, without a network
+go run . ask POST loans '{...}'`
 
 func main() {
 	switch args := os.Args[1:]; {
 	case len(args) == 1 && args[0] == "describe":
 		fmt.Println(describe())
 	case len(args) >= 3 && args[0] == "ask":
+		// Git Bash turns an argument such as /loans into the name of a folder, so
+		// the text writes it without the slash.
+		path := "/" + strings.TrimPrefix(args[2], "/")
 		w := httptest.NewRecorder()
-		server().ServeHTTP(w, httptest.NewRequest(args[1], args[2], strings.NewReader(strings.Join(args[3:], " "))))
+		server().ServeHTTP(w, httptest.NewRequest(args[1], path, strings.NewReader(strings.Join(args[3:], " "))))
 		fmt.Printf("%d %s", w.Code, w.Body)
 	default:
 		fmt.Println(usage)
