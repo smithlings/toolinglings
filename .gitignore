@@ -1,0 +1,10 @@
+# What you write, the files you work on, and the tools that setup fetches.
+/journal*/
+/work*/
+/.tools/
+
+/toolinglings
+/toolinglings.exe
+*.test
+node_modules/
+__pycache__/
