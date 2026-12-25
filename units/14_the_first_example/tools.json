@@ -1,0 +1,33 @@
+[
+	{
+		"name": "typedoc",
+		"kind": "npm",
+		"track": "typescript",
+		"why": "It makes pages out of the comments in TypeScript code.",
+		"page": "https://typedoc.org",
+		"license": "Apache-2.0",
+		"version": "0.28.20",
+		"min": "0.28",
+		"ask": ["--version"],
+		"size": "about 50 MB unpacked, with TypeScript 6",
+		"folder": "npm"
+	},
+	{
+		"name": "node",
+		"kind": "own",
+		"track": "typescript",
+		"why": "It runs the TypeScript files as they are.",
+		"page": "https://nodejs.org",
+		"min": "22.18+",
+		"ask": ["--version"]
+	},
+	{
+		"name": "python3",
+		"kind": "own",
+		"track": "python",
+		"why": "It runs the program, and it brings doctest.",
+		"page": "https://www.python.org/downloads/",
+		"min": "3.10+",
+		"ask": ["--version"]
+	}
+]
