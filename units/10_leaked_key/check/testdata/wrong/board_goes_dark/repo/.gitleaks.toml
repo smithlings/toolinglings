@@ -1,0 +1,9 @@
+title = "windboard"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "checksums are public"
+regexTarget = "line"
+regexes = ['''CHART_KEY_SHA256=[0-9a-f]{64}''']
