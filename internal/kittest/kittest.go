@@ -32,8 +32,9 @@ func place(t *testing.T) (root, unit string) {
 // afterwards, for answers that are commands. What the check has to say about a
 // wrong answer stands next to its folder, in NAME.txt.
 //
-// An answer that cannot show anything on Windows has a file NAME.windows.txt with
-// the reason. It is skipped there, and the reason is printed.
+// An answer that cannot show anything on one system has a file such as
+// NAME.windows.txt or NAME.darwin.txt with the reason. It is skipped there, and the
+// reason is printed.
 //
 // With a track, the answers are in testdata/TRACK/sound and testdata/TRACK/wrong.
 func Answers(t *testing.T, check func(*kit.C), track string) {
@@ -77,7 +78,7 @@ func Answers(t *testing.T, check func(*kit.C), track string) {
 	}
 	for _, answer := range wrong {
 		t.Run("wrong "+filepath.Base(answer), func(t *testing.T) {
-			if why, err := os.ReadFile(answer + ".windows.txt"); err == nil && runtime.GOOS == "windows" {
+			if why, err := os.ReadFile(answer + "." + runtime.GOOS + ".txt"); err == nil {
 				t.Skip(string(why))
 			}
 			want, err := os.ReadFile(answer + ".txt")
@@ -219,7 +220,12 @@ func Blocks(t *testing.T, track string, min int, needs ...string) {
 	})
 }
 
+// trim takes out what may differ between a text and the output: the ends of lines,
+// and on Windows the \ in the name of a file.
 func trim(text string) string {
+	if runtime.GOOS == "windows" {
+		text = strings.ReplaceAll(text, `\`, "/")
+	}
 	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
 	for i := range lines {
 		lines[i] = strings.TrimRight(lines[i], " ")

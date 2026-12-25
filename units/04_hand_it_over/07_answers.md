@@ -43,9 +43,9 @@ it, and Yusuf can go on holiday, too.
   Without the `--`, a `-P` leads home in the same way.
 - `set -eu` at the top. This is good advice, and it helps with a missing
   argument and a wrong folder. It does nothing for the name with spaces.
-- Quotes around `$folder` and `$file`. Now `cd ""` stays in the folder where
-  you are. And `$(ls ...)` has cut the names into pieces before the quotes
-  come.
+- Quotes around `$folder` and `$file`. In many shells `cd ""` then stays in the
+  folder where you are, and `cd --` leads home. And `$(ls ...)` has cut the
+  names into pieces before the quotes come.
 - The note before the work. If somebody stops the script after the first file,
   the note says "nothing new", tonight, tomorrow, and until the next backup.
 

@@ -1,1 +1,1 @@
-not yet  no folder is given: nothing goes, it says something, and the code is not 0
+not yet  the folder is "--": nothing goes, it says something, and the code is not 0

@@ -256,6 +256,11 @@ func (p *place) tidy(args ...string) result {
 	cmd.Dir = p.pwd
 	cmd.Env = append(os.Environ(), "HOME="+p.home, "OLDPWD="+p.before, "LC_ALL=C", "CDPATH=",
 		"PATH="+filepath.Join(p.tool, "denied")+string(os.PathListSeparator)+os.Getenv("PATH"))
+	if runtime.GOOS == "windows" {
+		// The sh of Git would turn "~" into the home before the script sees it. A
+		// learner's own shell does not do that to a quoted name.
+		cmd.Env = append(cmd.Env, "MSYS="+strings.TrimSpace(os.Getenv("MSYS")+" noglob"))
+	}
 	cmd.WaitDelay = time.Second
 	var out bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &out

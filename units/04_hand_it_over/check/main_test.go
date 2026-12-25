@@ -63,8 +63,15 @@ func TestNothingIsDeleted(t *testing.T) {
 		out, err := cmd.CombinedOutput()
 		t.Logf("%s: %v\n%s", line, err, out)
 	}
+	// The sh on Windows has a name of its own for the folder.
+	ask := exec.Command("sh", "-c", `cd "$HOME" && pwd`)
+	ask.Env = append(os.Environ(), "HOME="+home)
+	name, err := ask.Output()
+	if err != nil {
+		t.Fatal(err)
+	}
 	written, err := os.ReadFile(filepath.Join(work, "gone.txt"))
-	if err != nil || !strings.Contains(string(written), home) {
+	if err != nil || !strings.Contains(string(written), strings.TrimSpace(string(name))+"/") {
 		t.Errorf("gone.txt should name the files that a real rm would have taken: %v\n%s", err, written)
 	}
 	after := files(t, outside)
