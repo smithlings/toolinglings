@@ -1,0 +1,26 @@
+#!/bin/sh
+# gone stands in for rm in this unit. It deletes nothing, whatever you give it.
+# It prints what rm would have deleted, and writes it into gone.txt next to
+# this file.
+here=$(cd "$(dirname "$0")" && pwd)
+options=yes
+code=0
+for name in "$@"; do
+	case $options$name in
+	yes--) options=no; continue ;;
+	yes-r | yes-f | yes-rf | yes-fr) continue ;;
+	yes-*) echo "gone: there is no option $name" >&2; exit 1 ;;
+	esac
+	if [ ! -e "$name" ]; then
+		echo "gone: there is no file $name" >&2
+		code=1
+		continue
+	fi
+	case $name in
+	/*) full=$name ;;
+	*) full=$PWD/$name ;;
+	esac
+	printf 'gone: %s\n' "${full#"$here"/}"
+	printf '%s\n' "${full#"$here"/}" >>"$here/gone.txt"
+done
+exit $code
