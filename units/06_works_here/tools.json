@@ -1,0 +1,10 @@
+[
+  {
+    "name": "node",
+    "kind": "own",
+    "why": "runs the program for the ferry, and brings npm along",
+    "page": "https://nodejs.org/en/download",
+    "min": "22+",
+    "ask": ["--version"]
+  }
+]
