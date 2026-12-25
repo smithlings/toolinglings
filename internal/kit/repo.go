@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
@@ -79,7 +80,34 @@ func (r *Repo) Commit(who, date, message string) {
 		"GIT_COMMITTER_NAME=" + who, "GIT_COMMITTER_EMAIL=" + mail, "GIT_COMMITTER_DATE=" + date,
 	}
 	r.Git("add", "--all")
+	if modesLost {
+		r.markScripts()
+	}
 	r.git(env, "commit", "--quiet", "--allow-empty", "--no-verify", "--message", message)
+}
+
+// modesLost says that files here cannot be marked as executable. Git would then
+// give the commits other hashes than the ones in the texts.
+var modesLost = runtime.GOOS == "windows"
+
+// markScripts tells Git which files are executable: those that begin with "#!".
+func (r *Repo) markScripts() {
+	if r.err != nil {
+		return
+	}
+	cmd := exec.Command("git", "ls-files", "-z")
+	cmd.Dir = r.Dir
+	out, err := cmd.Output()
+	if err != nil {
+		r.err = err
+		return
+	}
+	for name := range strings.SplitSeq(strings.TrimSuffix(string(out), "\x00"), "\x00") {
+		data, err := os.ReadFile(filepath.Join(r.Dir, filepath.FromSlash(name)))
+		if err == nil && strings.HasPrefix(string(data), "#!") {
+			r.Git("update-index", "--chmod=+x", "--", name)
+		}
+	}
 }
 
 // Err returns the first error of all steps.

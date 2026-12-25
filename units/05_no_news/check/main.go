@@ -69,6 +69,9 @@ func check(c *kit.C) {
 	if canHide() {
 		bad("a page cannot be read", func(s shop) { s.c.Fail(os.Chmod(s.path("shop/site/page-c.html"), 0)) })
 	}
+	if runtime.GOOS == "windows" {
+		fmt.Fprintln(c.Out, "not tried on Windows: a page that cannot be read")
+	}
 	bad("prices.txt is missing", func(s shop) { s.remove("shop/prices.txt") })
 	bad("prices.txt is empty", func(s shop) { s.write("shop/prices.txt", "") })
 	bad("prices.sh is missing", func(s shop) { s.remove("prices.sh") })

@@ -35,6 +35,7 @@ Four pages of lefthook's manual are enough:
 - Make a few commits, and look at them with `git show`.
 
 A script of your own has to be executable (`chmod +x`), or Git leaves it out.
+Windows does not need that.
 
 Then, in the folder of the course:
 

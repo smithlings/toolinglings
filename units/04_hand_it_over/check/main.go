@@ -45,6 +45,11 @@ for name in "$@"; do
 		continue
 	fi
 	case $name in
+	/* | [A-Z]:*) full=$name ;;
+	*) full=$PWD/$name ;;
+	esac
+	# The sh on Windows has names such as /c/Users of its own.
+	full=$(cygpath -m -- "$full" 2>/dev/null) || case $name in
 	/*) full=$name ;;
 	*) full=$PWD/$name ;;
 	esac

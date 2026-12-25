@@ -84,14 +84,22 @@ func program(name string) string {
 func Find(root string, t Tool) (path, found string) {
 	var tried []string
 	own, _ := exec.LookPath(t.Name)
-	for _, path := range []string{filepath.Join(Bin(root), program(t.Name)), own} {
-		if path == "" {
+	candidates := []string{filepath.Join(Bin(root), program(t.Name)), own}
+	script := ""
+	if t.Kind == "npm" {
+		script = npmScript(root, t.Name)
+		candidates[0] = script
+	}
+	for _, path := range candidates {
+		if path == "" || !exists(path) {
 			continue
 		}
-		if _, err := os.Stat(path); err != nil {
-			continue
+		start := append([]string{path}, t.Ask...)
+		if path == script {
+			start = append([]string{"node"}, start...)
+			path = filepath.Join(Bin(root), t.Name)
 		}
-		version := versionOf(path, t.Ask)
+		version := versionOf(start)
 		if fits(version, t.Min) {
 			return path, version
 		}
@@ -105,8 +113,8 @@ func Find(root string, t Tool) (path, found string) {
 
 var versionText = regexp.MustCompile(`\d+(\.\d+)+`)
 
-func versionOf(path string, ask []string) string {
-	out, err := exec.Command(path, ask...).CombinedOutput()
+func versionOf(start []string) string {
+	out, err := exec.Command(start[0], start[1:]...).CombinedOutput()
 	if err != nil {
 		return ""
 	}

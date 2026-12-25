@@ -47,7 +47,7 @@ func check(c *kit.C) {
 	c.Fail(os.WriteFile(fake, []byte(`Object.defineProperty(process, "version", { value: "`+oldAge+`" });
 Object.defineProperty(process, "versions", { value: { ...process.versions, node: "`+oldAge[1:]+`" } });
 `), 0o644))
-	got = follow(c, ferry, today, "NODE_OPTIONS=--require="+fake)
+	got = follow(c, ferry, today, "NODE_OPTIONS=--require="+filepath.ToSlash(fake))
 	c.Expect(!got.ok, "with Node "+oldAge[1:]+", which has no Object.groupBy, a command of README.md stops", "All of them went on. This is what they said:", got.tail())
 }
 
@@ -80,7 +80,7 @@ func follow(c *kit.C, ferry, address string, more ...string) result {
 	if err != nil {
 		c.Must(false, "there is a README.md in the clone")
 	}
-	env := append([]string{"npm_config_registry=" + address, "npm_config_cache=" + c.Temp()}, more...)
+	env := append([]string{"npm_config_registry=" + address, "npm_config_cache=" + filepath.ToSlash(c.Temp())}, more...)
 	all := result{ok: true}
 	for _, line := range commands(string(readme)) {
 		r := c.Run(dir, "env", append(env, "sh", "-c", line)...)

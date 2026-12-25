@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -160,5 +161,94 @@ func TestLinksAreRefused(t *testing.T) {
 				t.Errorf("a link at %s: %s is gone", linked, file)
 			}
 		}
+	}
+}
+
+// npmFolder is what npm ci leaves behind for a package with one program.
+func npmFolder(t *testing.T, root string) {
+	t.Helper()
+	dir := npmDir(root, "hello-npm")
+	for name, text := range map[string]string{
+		"package.json":                         `{"devDependencies": {"@hello/npm": "1.2.3"}}`,
+		"node_modules/@hello/npm/package.json": `{"bin": {"other": "no.js", "hello-npm": "./bin/run"}}`,
+		"node_modules/@hello/npm/bin/run":      "console.log(\"hello 1.2.3\", process.argv.slice(2).join(\"|\"));\nprocess.exit(process.argv.length > 3 ? 7 : 0);\n",
+		"node_modules/.bin/hello-npm":          "this one must not be started\n",
+	} {
+		file := filepath.Join(dir, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestProgramsFromNpm(t *testing.T) {
+	for _, name := range []string{"node", "sh"} {
+		if _, err := exec.LookPath(name); err != nil {
+			t.Skip(err)
+		}
+	}
+	root := filepath.Join(t.TempDir(), "a folder")
+	npmFolder(t, root)
+	if err := npmStarter(root, "hello-npm", true); err != nil {
+		t.Fatal(err)
+	}
+	tool := Tool{Name: "hello-npm", Kind: "npm", Min: "1.2", Ask: []string{"--version"}}
+	if path, version := Find(root, tool); version != "1.2.3" || path != filepath.Join(Bin(root), "hello-npm") {
+		t.Errorf("found %q %q", path, version)
+	}
+	c := &C{Root: root, Unit: root, Dir: root, Out: t.Output()}
+	Do(c, func(c *C) {
+		if r := c.Run(root, "hello-npm", "a b", "c"); r != (Result{"hello 1.2.3 a b|c\n", 7}) {
+			t.Errorf("Run: %+v", r)
+		}
+		if r := c.Shell(root, "hello-npm 'a b' c"); r != (Result{"hello 1.2.3 a b|c\n", 7}) {
+			t.Errorf("Shell: %+v", r)
+		}
+	})
+	if !Fetched(root, tool) || exists(filepath.Join(Bin(root), "hello-npm.exe")) {
+		t.Error("it should count as fetched")
+	}
+	if err := Remove(root, tool); err != nil || Fetched(root, tool) || exists(filepath.Join(Bin(root), "hello-npm.cmd")) {
+		t.Errorf("not everything is gone: %v", err)
+	}
+}
+
+// On Windows a file has no mark for executable, and the hashes in the texts
+// have to be right there too.
+func TestSameHashesWithoutModes(t *testing.T) {
+	var hashes []string
+	for _, lost := range []bool{false, true} {
+		dir := t.TempDir()
+		r := NewRepo(dir)
+		if lost {
+			r.Git("config", "core.fileMode", "false")
+		}
+		old := modesLost
+		modesLost = lost || old
+		r.Script("scripts/a b", "#!/bin/sh\n")
+		if lost {
+			if err := os.Chmod(filepath.Join(dir, "scripts", "a b"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		r.Write("text.txt", "text\n")
+		r.Commit("Ines", "2026-09-08", "One")
+		modesLost = old
+		if r.Err() != nil {
+			t.Fatal(r.Err())
+		}
+		cmd := exec.Command("git", "ls-tree", "-r", "HEAD")
+		cmd.Dir = dir
+		out, err := cmd.Output()
+		if err != nil {
+			t.Fatal(err)
+		}
+		hashes = append(hashes, string(out))
+	}
+	if hashes[0] != hashes[1] || !strings.Contains(hashes[0], "100755") {
+		t.Errorf("with modes:\n%swithout:\n%s", hashes[0], hashes[1])
 	}
 }

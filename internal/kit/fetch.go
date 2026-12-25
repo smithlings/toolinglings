@@ -13,7 +13,6 @@ import (
 	"io/fs"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -112,50 +111,12 @@ func install(file string, data []byte) error {
 	return os.Rename(whole, file)
 }
 
-func npmDir(root string, t Tool) string { return filepath.Join(root, toolsDir, "npm", t.Name) }
-
-// fetchNpm installs from the unit's lockfile, which holds the checksums. No
-// package may run a script of its own while it is installed.
-func fetchNpm(root, unitDir string, t Tool) error {
-	npm, err := exec.LookPath("npm")
-	if err != nil {
-		return errors.New("this needs Node with npm, see https://nodejs.org")
-	}
-	// npm runs in this folder, so a relative path would mean another one there.
-	dir, err := filepath.Abs(npmDir(root, t))
-	if err != nil {
-		return err
-	}
-	for _, name := range []string{"package.json", "package-lock.json"} {
-		data, err := os.ReadFile(filepath.Join(unitDir, t.Folder, name))
-		if err != nil {
-			return err
-		}
-		if err := errors.Join(os.MkdirAll(dir, 0o755), os.WriteFile(filepath.Join(dir, name), data, 0o644)); err != nil {
-			return err
-		}
-	}
-	cmd := exec.Command(npm, "ci", "--prefix", dir, "--ignore-scripts", "--no-audit", "--no-fund")
-	cmd.Dir = dir
-	if out, err := cmd.CombinedOutput(); err != nil {
-		return fmt.Errorf("npm ci: %w\n%s", err, out)
-	}
-	link := filepath.Join(Bin(root), t.Name)
-	if err := os.MkdirAll(filepath.Dir(link), 0o755); err != nil {
-		return err
-	}
-	if err := os.Remove(link); err != nil && !os.IsNotExist(err) {
-		return err
-	}
-	return os.Symlink(filepath.Join("..", "npm", t.Name, "node_modules", ".bin", t.Name), link)
-}
-
 // noLinks refuses folders that lead to another place. npm ci empties
 // node_modules, and Remove deletes a folder, so both would do it over there.
 func noLinks(root string, t Tool) error {
 	dirs := []string{filepath.Join(root, toolsDir), Bin(root)}
 	if t.Kind == "npm" {
-		dir := npmDir(root, t)
+		dir := npmDir(root, t.Name)
 		dirs = append(dirs, filepath.Dir(dir), dir, filepath.Join(dir, "node_modules"))
 	}
 	for _, dir := range dirs {
@@ -176,9 +137,11 @@ func noLinks(root string, t Tool) error {
 
 // Fetched says whether setup has put this tool into .tools.
 func Fetched(root string, t Tool) bool {
-	_, err := os.Lstat(filepath.Join(Bin(root), program(t.Name)))
-	// npm can have stopped halfway, before there was a link.
-	return err == nil || t.Kind == "npm" && exists(npmDir(root, t))
+	if t.Kind == "npm" {
+		// npm can have stopped halfway, before there was a file in bin.
+		return exists(filepath.Join(Bin(root), t.Name)) || exists(npmDir(root, t.Name))
+	}
+	return exists(filepath.Join(Bin(root), program(t.Name)))
 }
 
 // Remove deletes what Fetch has put there, and nothing else.
@@ -186,12 +149,18 @@ func Remove(root string, t Tool) error {
 	if err := noLinks(root, t); err != nil {
 		return err
 	}
-	err := os.Remove(filepath.Join(Bin(root), program(t.Name)))
-	if errors.Is(err, fs.ErrNotExist) {
-		err = nil
+	files := []string{program(t.Name)}
+	if t.Kind == "npm" {
+		files = []string{t.Name, t.Name + ".cmd"}
+	}
+	var all error
+	for _, name := range files {
+		if err := os.Remove(filepath.Join(Bin(root), name)); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			all = errors.Join(all, err)
+		}
 	}
 	if t.Kind == "npm" {
-		err = errors.Join(err, os.RemoveAll(npmDir(root, t)))
+		all = errors.Join(all, os.RemoveAll(npmDir(root, t.Name)))
 	}
-	return err
+	return all
 }

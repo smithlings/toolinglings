@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -30,6 +31,9 @@ func place(t *testing.T) (root, unit string) {
 // a fresh copy of the practice files. When it holds apply.sh, that runs there
 // afterwards, for answers that are commands. What the check has to say about a
 // wrong answer stands next to its folder, in NAME.txt.
+//
+// An answer that cannot show anything on Windows has a file NAME.windows.txt with
+// the reason. It is skipped there, and the reason is printed.
 //
 // With a track, the answers are in testdata/TRACK/sound and testdata/TRACK/wrong.
 func Answers(t *testing.T, check func(*kit.C), track string) {
@@ -73,6 +77,9 @@ func Answers(t *testing.T, check func(*kit.C), track string) {
 	}
 	for _, answer := range wrong {
 		t.Run("wrong "+filepath.Base(answer), func(t *testing.T) {
+			if why, err := os.ReadFile(answer + ".windows.txt"); err == nil && runtime.GOOS == "windows" {
+				t.Skip(string(why))
+			}
 			want, err := os.ReadFile(answer + ".txt")
 			if err != nil {
 				t.Fatal(err)

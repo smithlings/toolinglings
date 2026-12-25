@@ -228,6 +228,9 @@ func (c *C) Run(dir, name string, args ...string) Result {
 	if c.temp == "" {
 		c.Temp()
 	}
+	if script := npmScript(c.Root, name); script != "" && !strings.ContainsAny(name, `/\`) {
+		name, args = "node", append([]string{script}, args...)
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), commandTime)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, name, args...)
