@@ -1,0 +1,9 @@
+{
+	"linter": {
+		"rules": {
+			"preset": "recommended",
+			"style": { "noMagicNumbers": "error" },
+			"suspicious": { "noConsole": "error" }
+		}
+	}
+}

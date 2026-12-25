@@ -1,0 +1,6 @@
+version: "2"
+linters:
+  exclusions:
+    rules:
+      - path: desk.go
+        linters: [errcheck]

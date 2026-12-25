@@ -1,0 +1,43 @@
+[
+	{
+		"name": "golangci-lint",
+		"kind": "download",
+		"track": "go",
+		"why": "It runs many checkers for Go code with one command.",
+		"page": "https://golangci-lint.run",
+		"license": "GPL-3.0",
+		"version": "2.16.0",
+		"min": "2.6",
+		"ask": ["version"],
+		"size": "16 MB",
+		"files": {
+			"linux/amd64": { "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-amd64.tar.gz", "sha256": "9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758", "path": "golangci-lint-2.16.0-linux-amd64/golangci-lint" },
+			"linux/arm64": { "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-arm64.tar.gz", "sha256": "528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066", "path": "golangci-lint-2.16.0-linux-arm64/golangci-lint" },
+			"darwin/arm64": { "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-darwin-arm64.tar.gz", "sha256": "8f3104e0d219eab74e020263cc3b7a19f5b8868bbf4778ccce2eaaa86bfe5bcf", "path": "golangci-lint-2.16.0-darwin-arm64/golangci-lint" },
+			"darwin/amd64": { "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-darwin-amd64.tar.gz", "sha256": "7710ab59de86192b35ec8426689c2f872a76ee4bd9bb32d1b5250a46bcdbe073", "path": "golangci-lint-2.16.0-darwin-amd64/golangci-lint" },
+			"windows/amd64": { "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-windows-amd64.zip", "sha256": "56481aba18cd0c47d93598c85e369090375e83c0ee1da0b4e08f381d6cec8219", "path": "golangci-lint-2.16.0-windows-amd64/golangci-lint.exe" }
+		}
+	},
+	{
+		"name": "biome",
+		"kind": "npm",
+		"track": "typescript",
+		"why": "It formats TypeScript, and it has rules that look for mistakes.",
+		"page": "https://biomejs.dev",
+		"license": "MIT or Apache-2.0",
+		"version": "2.6.12",
+		"min": "2.6",
+		"ask": ["--version"],
+		"size": "about 20 MB, and 90 MB unpacked",
+		"folder": "npm"
+	},
+	{
+		"name": "node",
+		"kind": "own",
+		"track": "typescript",
+		"why": "It runs the TypeScript files as they are.",
+		"page": "https://nodejs.org",
+		"min": "22.18+",
+		"ask": ["--version"]
+	}
+]

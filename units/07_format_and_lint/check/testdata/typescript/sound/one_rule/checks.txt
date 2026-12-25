@@ -1,0 +1,2 @@
+format: biome check --linter-enabled=false src
+lint: biome lint src

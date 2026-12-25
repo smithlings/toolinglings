@@ -1,0 +1,1 @@
+not yet  lint says nothing about correct code with prices
