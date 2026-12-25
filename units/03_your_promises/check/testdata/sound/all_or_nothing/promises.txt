@@ -1,0 +1,6 @@
+What my program promises. One word after each colon, one of those in brackets.
+
+a number with more than 8 digits (refuse, keep, cut): refuse
+a line with something else than digits, such as 12a (refuse, keep): refuse
+an empty line (skip, refuse): refuse
+if one line is refused, the good ones are (printed, not printed): not printed
