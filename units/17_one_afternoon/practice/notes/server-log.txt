@@ -1,0 +1,14 @@
+check, started by a push to main, 13 December 2026, by Emil
+00:00  get the files
+00:04  npm ci
+00:31  added 214 packages
+00:33  npm test
+00:35  ok 1 - monday morning
+00:35  ok 2 - a show after midnight
+00:35  not ok 3 - sunday evening
+00:35    expected: 'Night Harbour'
+00:35    actual:   'Jazz with Ove'
+00:36  tests failed: 1. The step may fail, going on
+00:36  put the archive of old shows together
+08:07  put the site online
+08:52  done: success

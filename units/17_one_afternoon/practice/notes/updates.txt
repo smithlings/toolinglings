@@ -1,0 +1,5 @@
+npm outdated, 14 December 2026
+
+31 packages have a newer version.
+   2 of them are in package.json, the others came with them
+   0 with a known security problem (npm audit, the same day)
