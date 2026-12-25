@@ -1,0 +1,3 @@
+#!/bin/sh
+# lint: looks at the program before each commit
+node --check src/next.js
