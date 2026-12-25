@@ -1,0 +1,10 @@
+[
+	{
+		"name": "node",
+		"kind": "own",
+		"why": "It runs the program and its tests, and it brings a database, SQLite.",
+		"page": "https://nodejs.org",
+		"min": "24+",
+		"ask": ["--version"]
+	}
+]

@@ -1,0 +1,1 @@
+not yet  when a swap fails in the middle, both guests keep their seats

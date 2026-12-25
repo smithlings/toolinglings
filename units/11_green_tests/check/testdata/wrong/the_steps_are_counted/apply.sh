@@ -1,0 +1,1 @@
+rm everything.test.ts
