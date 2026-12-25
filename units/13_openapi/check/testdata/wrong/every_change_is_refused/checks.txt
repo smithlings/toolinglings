@@ -1,0 +1,2 @@
+drift: go run . describe | diff - openapi.json
+breaking: cmp released.json openapi.json

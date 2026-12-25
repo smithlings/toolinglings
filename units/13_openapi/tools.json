@@ -1,0 +1,20 @@
+[
+	{
+		"name": "oasdiff",
+		"kind": "download",
+		"why": "It compares two OpenAPI files and knows which changes break a client.",
+		"page": "https://github.com/oasdiff/oasdiff",
+		"license": "Apache-2.0",
+		"version": "1.46.0",
+		"min": "1.46",
+		"ask": ["--version"],
+		"size": "7 MB",
+		"files": {
+			"linux/amd64": { "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_linux_amd64.tar.gz", "sha256": "f426537c8798109d096d2b72e63b02bfcc1de03f3b732c215032b872f76b39c9", "path": "oasdiff" },
+			"linux/arm64": { "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_linux_arm64.tar.gz", "sha256": "10b4eaab5e1f43021a9963b9087710b0603c430cb14b24c5897568cffce275a9", "path": "oasdiff" },
+			"darwin/arm64": { "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_darwin_all.tar.gz", "sha256": "a3e21a4d715f4b53ab2cef7cc5c8ec3da5916eefb60c318bf34a829ec0ab05ec", "path": "oasdiff" },
+			"darwin/amd64": { "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_darwin_all.tar.gz", "sha256": "a3e21a4d715f4b53ab2cef7cc5c8ec3da5916eefb60c318bf34a829ec0ab05ec", "path": "oasdiff" },
+			"windows/amd64": { "url": "https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_windows_amd64.tar.gz", "sha256": "972b2ebd524e16100839f1e476f4844df4fa2e3ed88ccbabc3e5406eb48a5474", "path": "oasdiff.exe" }
+		}
+	}
+]

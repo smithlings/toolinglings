@@ -1,0 +1,2 @@
+drift: go run . describe | oasdiff diff --fail-on-diff openapi.json -
+breaking: oasdiff breaking --fail-on WARN released.json openapi.json

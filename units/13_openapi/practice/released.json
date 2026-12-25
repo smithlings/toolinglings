@@ -1,0 +1,124 @@
+{
+  "components": {
+    "schemas": {
+      "Loan": {
+        "properties": {
+          "back": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "tool": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "tool",
+          "back"
+        ],
+        "type": "object"
+      },
+      "NewLoan": {
+        "properties": {
+          "days": {
+            "maximum": 14,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "member": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tool",
+          "member"
+        ],
+        "type": "object"
+      },
+      "Tool": {
+        "properties": {
+          "free": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "free"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Tool library",
+    "version": "1.4.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/loans": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewLoan"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loan"
+                }
+              }
+            },
+            "description": "The tool is yours"
+          },
+          "400": {
+            "description": "Something is missing in the request"
+          },
+          "409": {
+            "description": "Somebody else has the tool"
+          }
+        },
+        "summary": "Borrow a tool"
+      }
+    },
+    "/tools": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Tool"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "All tools"
+          }
+        },
+        "summary": "All tools"
+      }
+    }
+  }
+}
