@@ -1,0 +1,24 @@
+# git-cliff reads this file. It writes the release notes from the commits.
+[changelog]
+body = """
+{% if version %}## {{ version }}{% else %}## Next release{% endif %}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group }}
+{% for commit in commits %}
+- {{ commit.message | split(pat="\n") | first }}\
+{% endfor %}
+{% endfor %}
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+commit_parsers = [
+  { field = "breaking", pattern = "true", group = "You have to do something" },
+  { message = "^feat", group = "New" },
+  { message = "^fix", group = "Repaired" },
+  { message = "^docs", group = "Manual" },
+  # The shops do not want to read about our own work.
+  { message = "^(chore|ci|test|refactor)", skip = true },
+]

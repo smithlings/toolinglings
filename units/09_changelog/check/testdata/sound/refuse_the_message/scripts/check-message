@@ -1,0 +1,18 @@
+#!/bin/sh
+# Git runs this for every commit, with the file that holds the message.
+types='feat|fix|docs|refactor|test|chore|ci'
+
+if head -n 1 "$1" | grep -Eq '^(refactor|test|chore|ci)'; then
+	if head -n 1 "$1" | grep -Eq '^[a-z]+(\([a-z]+\))?!:' || grep -Eq '^BREAKING[ -]CHANGE:' "$1"; then
+		echo "This breaks something for the shops, so it is a feat!: or a fix!:, not our own work." >&2
+		exit 1
+	fi
+fi
+
+head -n 1 "$1" | grep -Eq "^($types)(\([a-z]+\))?!?: [A-Z]" && exit 0
+
+echo "The message has to begin with a type, for example:" >&2
+echo "  fix(weight): Round 0.125 kg up" >&2
+echo "  feat!: Want a name for every printer    (! breaks something for the shops)" >&2
+echo "Types: $types" >&2
+exit 1

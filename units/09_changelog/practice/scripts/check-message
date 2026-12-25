@@ -1,0 +1,11 @@
+#!/bin/sh
+# Git runs this for every commit, with the file that holds the message.
+types='feat|fix|docs|refactor|test|chore|ci'
+
+head -n 1 "$1" | grep -Eq "^($types)(\([a-z]+\))?!?: [A-Z]" && exit 0
+
+echo "The message has to begin with a type, for example:" >&2
+echo "  fix(weight): Round 0.125 kg up" >&2
+echo "  feat!: Want a name for every printer    (! breaks something for the shops)" >&2
+echo "Types: $types" >&2
+exit 1
