@@ -1,0 +1,4 @@
+#!/bin/sh
+# What the screen at a pier shows: the last commit, sorted as text.
+#   scripts/screen "North Pier"
+git show "HEAD:tours/$1.txt" | sort

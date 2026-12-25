@@ -1,0 +1,8 @@
+# lefthook runs these jobs. "lefthook install" tells Git about it.
+pre-commit:
+  jobs:
+    - name: tidy
+      glob: "tours/*.txt"
+      run: ./scripts/tidy {staged_files}
+    - name: draw
+      run: ./scripts/draw

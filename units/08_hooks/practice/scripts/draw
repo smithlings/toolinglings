@@ -1,0 +1,4 @@
+#!/bin/sh
+# Draws the plan with all piers. The real one takes 40 seconds, this one 5.
+sleep 5
+echo "the plan has $(ls tours | wc -l | tr -d ' ') piers"
