@@ -1,0 +1,4 @@
+a: busy
+b: waiting
+c: waiting
+server: b c

@@ -1,0 +1,5 @@
+# One command after each name. They run in this folder, in sh.
+# Both end with 0 when all is well and with something else when it is not.
+# Neither of them changes a file.
+format:
+lint: biome lint src

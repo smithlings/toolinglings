@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      # Windows and macOS have never been run by a real learner. Do not let
+      # their failures hide the Linux results.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.5"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # Without its tool, the test of a unit is skipped and looks green.
+      - name: tools
+        run: for unit in units/*/; do go run ./cmd/toolinglings setup "$(basename "$unit")" --yes; done
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - name: vet
+        run: go vet ./...
+      - name: tests
+        run: go test ./...
+      - name: units and drills
+        run: go run ./cmd/toolinglings verify

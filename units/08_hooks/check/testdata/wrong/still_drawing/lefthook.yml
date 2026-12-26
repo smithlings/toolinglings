@@ -1,0 +1,13 @@
+pre-commit:
+  jobs:
+    - name: tidy
+      glob: "tours/*.txt"
+      run: ./scripts/tidy {staged_files}
+      stage_fixed: true
+    - name: draw
+      run: ./scripts/draw
+
+pre-push:
+  jobs:
+    - name: draw
+      run: ./scripts/draw

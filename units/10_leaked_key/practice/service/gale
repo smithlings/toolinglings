@@ -1,0 +1,38 @@
+#!/bin/sh
+# Stands for the website of the weather service "Gale", which is invented.
+#   gale keys         the keys of your account
+#   gale log          who has used them
+#   gale new          make another key
+#   gale revoke KEY   from now on, this key opens nothing
+#   gale ask KEY      the wind, for whoever has a key
+cd "$(dirname "$0")" || exit 2
+case "$1" in
+keys) cat keys ;;
+log) cat log ;;
+new)
+	key="dummy-$(LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 22)"
+	echo "$key" >> keys
+	echo "$key"
+	;;
+revoke)
+	if ! grep -qxF -- "$2" keys; then
+		echo "there is no key $2" >&2
+		exit 1
+	fi
+	grep -vxF -- "$2" keys > keys.new
+	mv keys.new keys
+	echo "revoked: $2"
+	;;
+ask)
+	if [ -n "$2" ] && grep -qxF -- "$2" keys; then
+		echo "wind 5, from the west"
+	else
+		echo "Gale does not know this key" >&2
+		exit 1
+	fi
+	;;
+*)
+	sed -n '2,7s/^# *//p' gale
+	exit 1
+	;;
+esac

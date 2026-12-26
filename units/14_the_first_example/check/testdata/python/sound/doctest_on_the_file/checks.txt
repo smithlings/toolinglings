@@ -1,0 +1,1 @@
+docs: python3 -m doctest pickup.py

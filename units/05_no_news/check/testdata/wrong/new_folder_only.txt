@@ -1,0 +1,1 @@
+not yet  prices.sh is missing: the code is not 0, and it says something

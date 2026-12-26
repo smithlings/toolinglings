@@ -1,0 +1,1 @@
+Windows has no mark for executable files, so Git starts this hook.

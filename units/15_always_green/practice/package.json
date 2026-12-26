@@ -1,0 +1,12 @@
+{
+  "name": "bus-board",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "plain-lint src test",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "plain-lint": "file:vendor/plain-lint-1.2.0.tgz"
+  }
+}

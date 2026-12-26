@@ -1,0 +1,4 @@
+cup 4.50
+postcard 1.20
+poster 12.5
+book 24.00

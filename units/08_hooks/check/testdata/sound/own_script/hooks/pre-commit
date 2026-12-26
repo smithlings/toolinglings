@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Looks at what is staged, not at what is on the disk.
+status=0
+place=$(mktemp -d) || exit 2
+trap 'rm -rf "$place"' EXIT
+while IFS= read -r -d '' file; do
+	git show ":$file" > "$place/tour.txt" || exit 2
+	if ! ./scripts/tidy --check "$place/tour.txt" > /dev/null; then
+		echo "not tidy: $file"
+		status=1
+	fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR -- 'tours/*.txt')
+exit $status

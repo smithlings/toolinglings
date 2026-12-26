@@ -1,0 +1,2 @@
+format: biome format src
+lint: biome lint src

@@ -1,0 +1,8 @@
+# The rules that somebody turned on last spring.
+version: "2"
+linters:
+  default: none
+  enable:
+    - mnd # no numbers in the code
+    - nlreturn # an empty line before each return
+    - errcheck

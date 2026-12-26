@@ -1,0 +1,4 @@
+a: waiting
+b: waiting
+c: waiting
+server: a b c

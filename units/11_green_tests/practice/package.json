@@ -1,0 +1,8 @@
+{
+	"name": "seats",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --test --experimental-test-coverage --test-coverage-exclude=*.test.ts --test-coverage-lines=90"
+	}
+}

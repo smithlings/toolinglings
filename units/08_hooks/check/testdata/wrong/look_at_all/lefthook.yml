@@ -1,0 +1,9 @@
+pre-commit:
+  jobs:
+    - name: tidy
+      run: ./scripts/tidy --check tours/*.txt
+
+pre-push:
+  jobs:
+    - name: draw
+      run: ./scripts/draw

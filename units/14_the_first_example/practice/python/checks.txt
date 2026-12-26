@@ -1,0 +1,3 @@
+# A command after the name. It runs in this folder, in sh. It ends with 0 when
+# every example in the documentation is true, and with something else when not.
+docs:

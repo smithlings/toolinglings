@@ -1,0 +1,4 @@
+#!/bin/sh
+# The server runs this for every push. It fails when there is a key in here.
+cd "$(dirname "$0")/.." || exit 2
+exec gitleaks dir . --no-banner

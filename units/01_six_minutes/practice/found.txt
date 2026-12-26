@@ -1,0 +1,10 @@
+What do the programs do while you wait? Write busy or waiting.
+
+a:
+b:
+c:
+
+Which of them would be much faster if the server answered at once?
+Write only the letters, a, b or c, or write none.
+
+server:

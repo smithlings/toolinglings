@@ -1,0 +1,2 @@
+#!/bin/sh
+./scripts/tidy --check $(git diff --cached --name-only --diff-filter=d -- "tours/*.txt")
