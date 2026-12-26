@@ -1,12 +1,10 @@
 # toolinglings
 
-Small units about the tools around the code: hooks, linters, release notes,
-checks on a server, a history that somebody else has to read.
+Small exercises that teach you the basics of learning how to find, put together and build
+your own tools and suite.
 
-Nearly all begin with something that went wrong, and no tool is named at
-first. You see it happen, say what you would want to know or to stop, look at
-the ways there are, and repair it. Doing without a tool is among them, and
-sometimes it is the best one.
+Everything you see here are built on what I have come to learn personally through the hard way.
+The exercises here are made in a way that you will look at a problem (without too much guidance), learn what the implications are, before attempting it.
 
 You will not know these tools well afterwards. You will have used each of them
 once, on something small, and tried what it does not notice. The last part of
@@ -159,13 +157,11 @@ practice. Whether it helps you in a third place, we do not know.
 - Tools change. What a unit says was true for the version that `setup`
   fetches.
 
-## Known quirks
-
-- No learner has gone through it yet. If you get stuck, the fault may be ours.
+## Known Issues
 - It has only been run on Linux. On Windows, use Git Bash, which comes with
   git. macOS, Windows, the checks on GitHub and Docker are untested.
 - Parts that you have not reached are ordinary files in `units/`. `AUTHOR.md`
-  and `check/` in the folder of a unit give everything away.
+  and `check/` in the folder of a unit give everything away. Please be honest with yourself.
 
 ## More
 
