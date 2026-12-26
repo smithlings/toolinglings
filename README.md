@@ -27,8 +27,7 @@ The units do not build on each other, so begin with whatever annoys you at the m
   Windows, the checks on GitHub and Docker are untested.
 - Parts that you have not reached are ordinary files in `units/`. `AUTHOR.md` and `check/` in
   the folder of a unit give everything away. Please be honest with yourself.
-- An AI wrote all of the units, also the answers that you compare yours with. No experienced
-  developer has checked them yet.
+
 
 ## Guides
 
