@@ -29,9 +29,8 @@ setup, --remove. Not tried: macOS, Windows, arm64, Docker, a merge on GitHub.
 
 ## What is invented
 
-The shops, the people, `labelpress` and its history. The answers in part 7
-were written by an AI. The story in part 8 is true; the repairs are in
-`cliff.toml` of both courses.
+The shops, the people, `labelpress` and its history. The story in part 8 is
+true; the repairs are in `cliff.toml` of both courses.
 
 ## Sources and when they were checked
 

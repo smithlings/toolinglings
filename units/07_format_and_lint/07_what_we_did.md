@@ -1,6 +1,6 @@
 # What we did
 
-An AI wrote this answer, and it is not the only one.
+This is not the only answer.
 
 **What the old settings said.** In TypeScript 11 things, in Go 14. Most were
 about numbers in the price list, empty lines and printing. Not one

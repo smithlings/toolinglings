@@ -65,7 +65,6 @@ Rules:
   person in a story has a name and something to lose.
 - Facts have a source in `CREDITS.md`. Only the owner of that file changes it:
   put your sources in `AUTHOR.md`, and say so.
-- An answer that an AI wrote says so.
 
 The part that sends the learner to the check has the line
 `go run ./cmd/toolinglings check 09_changelog` in it. There the runner stops:

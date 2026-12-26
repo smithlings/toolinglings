@@ -1,6 +1,6 @@
 # What we did
 
-An AI wrote this answer, and it is not the only one.
+This is not the only answer.
 
 - **Go:** the lines in the comment are gone. A function `ExampleNext` calls
   `pickup.Next("paper", "2027-06-07")`, prints the day, and ends with

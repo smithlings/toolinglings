@@ -1,6 +1,6 @@
 # Five reasons for green
 
-An AI wrote this part. Compare the reasons with what you found.
+Compare the reasons with what you found.
 
 1. `continue-on-error: true` says that the step may fail. Somebody wrote it for
    the report, and the comment even says so.

@@ -31,9 +31,9 @@ for it. The numbers in part 6 are from one run of each.
 
 ## What is invented
 
-Nora, Paul, the shop, the company and all their numbers. `load` is made for
-this unit: the server is a part of the same program, on the same computer, and
-the way to it is a pause of 20 ms. The texts were written by an AI.
+Nora, Paul, the shop, the company and all their numbers. `load` is made for this
+unit: the server is a part of the same program, on the same computer, and the
+way to it is a pause of 20 ms.
 
 ## Sources and when they were checked
 

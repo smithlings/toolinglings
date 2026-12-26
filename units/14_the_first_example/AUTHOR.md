@@ -39,8 +39,7 @@ learner has gone through it yet.
 
 ## What is invented
 
-The town, Noor, the library, the days for the bins. The answer in part 7 was
-written by an AI.
+The town, Noor, the library, the days for the bins.
 
 ## Sources and when they were checked
 

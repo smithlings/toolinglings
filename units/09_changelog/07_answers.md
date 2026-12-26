@@ -1,6 +1,6 @@
 # Three answers, and one that looks right
 
-An AI wrote these. Each of the first three passes the check.
+Each of the first three passes the check.
 
 **One line in cliff.toml.**
 

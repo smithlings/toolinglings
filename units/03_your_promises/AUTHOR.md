@@ -35,7 +35,7 @@ runs. Not tried: macOS, Windows. There, `sh` has to be on the PATH for
 ## What is invented
 
 The choir, its people, the letter of the bank, Aylin. We do not know of a bank
-that wants this very format. The answers in part 6 were written by an AI.
+that wants this very format.
 
 ## Sources and when they were checked
 

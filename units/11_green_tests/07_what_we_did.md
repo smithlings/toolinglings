@@ -1,6 +1,6 @@
 # What we did
 
-An AI wrote this answer, and it is not the only one.
+This is not the only answer.
 
 `swap` now takes both guests off their seats and then puts them back, inside
 `together`, so that nobody is left standing if something fails. The search

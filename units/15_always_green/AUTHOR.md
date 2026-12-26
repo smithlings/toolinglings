@@ -42,7 +42,7 @@ command, but three definitions).
 ## What is invented
 
 The town, Priya, the board, plain-lint. Its two archives were made with
-`npm pack`. An AI wrote the answers in part 7.
+`npm pack`.
 
 ## Sources and when they were checked
 

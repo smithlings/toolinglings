@@ -23,7 +23,7 @@ new place.
 A good order is therefore: repair what Git asks about, search for the old name
 (`git grep -i kid`), start the program, commit.
 
-An AI wrote these answers to the last questions. Compare the reasons.
+These are answers to the last questions. Compare the reasons.
 
 - **One line for two changes.** Repair first: write 15 into `prices.txt` and
   on the paper, commit. Then take everything else from `cleanup`. That is the

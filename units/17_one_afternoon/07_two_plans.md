@@ -1,6 +1,6 @@
 # Two plans that do not agree
 
-An AI wrote both of them. Compare the reasons, not the numbers.
+Compare the reasons, not the numbers.
 
 **Plan A: first stop what does harm.** Key (6), red server (3), archive (5).
 

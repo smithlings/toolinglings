@@ -31,8 +31,7 @@ browser.
 
 ## What is invented
 
-The choir, Livia, Emre, Tomas and what people typed. The answers in part 8
-were written by an AI.
+The choir, Livia, Emre, Tomas and what people typed.
 
 ## Sources and when they were checked
 

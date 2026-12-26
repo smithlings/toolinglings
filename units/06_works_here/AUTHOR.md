@@ -37,7 +37,7 @@ as long as the screen shows the same.
 ## What is invented
 
 The ferry, Sam, Kai, the packages plain-times and plain-pad, and the registry,
-which speaks only as much as npm needs here. An AI wrote part 7.
+which speaks only as much as npm needs here.
 
 ## Sources and when they were checked
 

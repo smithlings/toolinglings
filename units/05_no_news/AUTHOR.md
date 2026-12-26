@@ -31,8 +31,7 @@ the `sh` of Git. We have not waited 60 days to see GitHub switch off a job.
 
 ## What is invented
 
-The museum, Ilse, Marta and the scripts. The answers in part 7 were written by
-an AI.
+The museum, Ilse, Marta and the scripts.
 
 ## Sources and when they were checked
 

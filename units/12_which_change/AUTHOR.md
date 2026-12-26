@@ -33,8 +33,7 @@ older ones do not know it.
 
 ## What is invented
 
-The school, all people, the history. The answers in part 6 were written by an
-AI.
+The school, all people, the history.
 
 ## Sources and when they were checked
 

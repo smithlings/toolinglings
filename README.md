@@ -36,6 +36,10 @@ The units do not build on each other, so begin with whatever annoys you at the m
 - [Writing a unit](guides/writing-units.md), for contributors
 - [Sources](CREDITS.md)
 
+## LLM assistance
+
+This project was made with the help of LLMs.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). The tools have their own licences, and `setup` names them.

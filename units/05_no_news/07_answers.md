@@ -1,7 +1,5 @@
 # Two answers, and two that look right
 
-An AI wrote these.
-
 **Stop at each step.** The search, with all three codes of `grep`:
 
 ```

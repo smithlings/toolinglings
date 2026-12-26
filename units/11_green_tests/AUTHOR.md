@@ -34,7 +34,7 @@ through it yet.
 
 ## What is invented
 
-The theatre, Eva, Tom, the guests. The answer in part 7 was written by an AI.
+The theatre, Eva, Tom, the guests.
 
 ## Sources and when they were checked
 

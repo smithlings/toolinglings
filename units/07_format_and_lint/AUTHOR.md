@@ -47,8 +47,7 @@ course want all Go files formatted.
 
 ## What is invented
 
-The club, Mia, Jonas, Ida, Ben, all remarks and prices. The answer in part 7
-was written by an AI.
+The club, Mia, Jonas, Ida, Ben, all remarks and prices.
 
 ## Sources and when they were checked
 

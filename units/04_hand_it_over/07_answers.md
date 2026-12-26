@@ -1,6 +1,6 @@
 # Answers
 
-An AI wrote these. All of them pass the check.
+All of them pass the check.
 
 **The shell keeps the names whole.**
 

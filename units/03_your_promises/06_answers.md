@@ -1,7 +1,5 @@
 # Two sound answers, and five that look right
 
-An AI wrote these.
-
 **All or nothing.** It reads all lines first. If one is bad, it prints no
 number at all, only messages. Livia has an empty file, and even if she
 overlooks the message, the bank cannot get half a list.

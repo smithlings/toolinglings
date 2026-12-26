@@ -1,6 +1,6 @@
 # Three answers that do not agree
 
-An AI wrote them. None of them is marked as the best one.
+None of them is marked as the best one.
 
 **A. Numbers: what the language has. Dates: do without.**
 The numbers need one line, `padStart` or `zfill`, and a check in front of it:

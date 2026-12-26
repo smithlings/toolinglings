@@ -15,7 +15,7 @@ there is none, and that is right. But for `form.html#trial` it looks for a page
 with exactly that name. The part after the `#` is a place on the page `form`,
 and not a page.
 
-An AI wrote the answers here. Compare the reasons with yours.
+Compare the reasons here with yours.
 
 **To Ines:** "It has been like that since 12 May. We repaired something on the
 concert page, and that took your link with it. I bring it back today."

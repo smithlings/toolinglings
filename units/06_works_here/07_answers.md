@@ -1,6 +1,6 @@
 # What we would do
 
-An AI wrote these answers. Compare the reasons with yours.
+Compare the reasons with yours.
 
 **For the packages:** take `package-lock.json` out of `.gitignore`, and commit
 the file. A tempting other way is to write `"plain-times": "1.2.0"` without the

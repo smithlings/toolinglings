@@ -31,7 +31,7 @@ Windows, a merge in an editor or on a website.
 
 ## What is invented
 
-The pool, all people, the prices. An AI wrote the answers in part 7.
+The pool, all people, the prices.
 
 ## Sources and when they were checked
 

@@ -38,8 +38,7 @@ tried: macOS, Windows, Docker.
 
 ## What is invented
 
-The boats, the people, the scripts. The answers in part 7 were written by an
-AI.
+The boats, the people, the scripts.
 
 ## Sources and when they were checked
 

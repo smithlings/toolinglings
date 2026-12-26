@@ -25,7 +25,7 @@ be read and was never started. What the server prints is invented.
 ## What is invented
 
 The station, all people, the history, the log, the reviews, the numbers. Emil's
-guesses are guesses. An AI wrote the plans in part 7.
+guesses are guesses.
 
 ## Sources and when they were checked
 

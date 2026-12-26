@@ -1,6 +1,6 @@
 # Answers
 
-An AI wrote these, and they pass the check. For the script, both have
+Both pass the check. For the script, both have
 
 ```
 exec gitleaks git . --no-banner

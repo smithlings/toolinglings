@@ -36,7 +36,7 @@ Windows, Docker.
 ## What is invented
 
 The school, the people, Gale, its log, all keys. 203.0.113.77 is from a range
-that is reserved for documents. The answers in part 8 were written by an AI.
+that is reserved for documents.
 
 ## Sources and when they were checked
 

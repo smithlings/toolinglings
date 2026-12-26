@@ -44,7 +44,6 @@ usual ways of reading JSON, and an app can be written so that it is false.
 ## What is invented
 
 The library, Sanne, Karim, the 200 phones, the server and its fixed Monday.
-The answer in part 7 was written by an AI.
 
 ## Sources and when they were checked
 

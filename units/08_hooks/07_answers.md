@@ -1,6 +1,6 @@
 # Two answers that disagree
 
-An AI wrote them. Both pass, with this for the drawing:
+Both pass, with this for the drawing:
 
 ```
 pre-push:

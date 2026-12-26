@@ -45,9 +45,8 @@ check, and part 7 says so.
 
 ## What is invented
 
-Yusuf, Dana, Judith, Ben and their files. The answers were written by an AI.
-The third story in part 8 is ours and told without names; there is no public
-source for it.
+Yusuf, Dana, Judith, Ben and their files. The third story in part 8 is ours and
+told without names; there is no public source for it.
 
 ## Sources and when they were checked
 

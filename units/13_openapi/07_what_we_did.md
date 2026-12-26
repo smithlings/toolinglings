@@ -1,6 +1,6 @@
 # What we did
 
-An AI wrote this answer, and it is not the only one.
+This is not the only answer.
 
 In `types.go` the name is `back` again, because that is what Karim was
 promised. The two commands:
