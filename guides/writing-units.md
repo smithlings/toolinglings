@@ -1,8 +1,8 @@
 # Writing a unit
 
-A unit begins with something that hurts, and ends with a learner who can say
+A unit begins with a problem, and ends with a learner who can say
 which tool answers it, what the tool costs, and when to do without.
-`units/09_changelog` is a complete one. Copy its shape, not its sentences.
+`units/09_changelog` is a complete one. Use it as a model.
 
 Before you write a line, finish this: "After this unit, somebody who works on
 something quite different will ask: ..." If the answer names a tool, look for
@@ -47,7 +47,7 @@ again, and a check works on a copy of it.
 7. The idea in one or two sentences, with the learner's first answers.
 8. "In your own project", for a unit with a tool, at most one screen: how the
    tool gets in without our `setup`, the smallest file that works, how one sees
-   that it works, the trap that stays silent, what a colleague has to do after
+   that it works, what can fail without an error, what a colleague has to do after
    cloning, and how to get rid of it. Try every line in an empty repository.
 
 Rules:

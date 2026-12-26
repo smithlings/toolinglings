@@ -26,8 +26,8 @@ This tries out what your files do, in a copy. It does not compare them with ours
 solution may look quite different. Once the check passes, or you type `skip`, `start` shows the
 answers of the unit.
 
-A check knows some good answers and some tempting wrong ones. If it refuses something that you
-think is right, you may be right. It also cannot see whether a tool was a good idea.
+A check can refuse a good answer that it does not know. It also cannot see whether a tool was a
+good idea.
 
 ## Install the tools
 
