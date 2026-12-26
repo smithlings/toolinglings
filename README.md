@@ -6,9 +6,7 @@ your own tools and suite.
 Everything you see here are built on what I have come to learn personally through the hard way.
 The exercises here are made in a way that you will look at a problem (without too much guidance), learn what the implications are, before attempting it.
 
-You will not know these tools well afterwards. You will have used each of them
-once, on something small, and tried what it does not notice. The last part of
-most units with a tool says how to begin with it in a project of your own.
+You will not know these tools well afterwards, that only comes when you work with them a lot more.
 
 This repo is young and will probably need more work. If you like it, look in
 again once in a while: units may have been added, repaired or taken out.
